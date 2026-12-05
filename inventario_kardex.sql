@@ -1137,6 +1137,9 @@ SELECT
     p.nombreProducto,
     p.tipoProducto,
 
+    u.nombreUnidad,
+    u.abreviatura,
+
     i.idinventario AS idInventario,
     i.origenInventario,
     i.fechaCaducidad,
@@ -1176,6 +1179,10 @@ INNER JOIN inventario i
 
 INNER JOIN productos p
     ON i.productos_idProducto = p.idProducto
+
+INNER JOIN unidadesmedida u
+    ON p.unidadesMedida_idUnidadMedida =
+       u.idUnidadMedida
 
 INNER JOIN empleados e
     ON m.empleados_idEmpleado = e.idEmpleado;
