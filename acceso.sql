@@ -1,4 +1,4 @@
--- USE erp_panaderia;
+USE erp_panaderia;
 
 DROP PROCEDURE IF EXISTS spValidarAcceso;
 DELIMITER $$
@@ -18,14 +18,18 @@ BEGIN
             '1' AS ban,
             'Acceso concedido.' AS msg,
             e.idEmpleado,
+            CONCAT(e.nombreEmpleado, ' ', e.apellidoPaterno) AS nombreCompleto,
             CONCAT(e.nombreEmpleado, ' ', e.apellidoPaterno) AS nombre,
             e.correoEmpleado AS correo,
-            'ADMINISTRADOR' AS rol
+            COALESCE(p.nombrePuesto, 'ADMINISTRADOR') AS rol,
+            COALESCE(t.nombreTurno, 'Turno Matutino') AS turno
         FROM empleados e
+        LEFT JOIN puestos p ON e.puestos_idPuesto = p.idPuesto
+        LEFT JOIN turnos t ON e.turnos_idTurno = t.idTurno
         WHERE e.correoEmpleado = p_correo
           AND e.contrasena = p_contrasena
           AND e.estado = 'ACTIVO'
-        ORDER BY e.idEmpleado ASC
+        ORDER BY e.idEmpleado DESC
         LIMIT 1;
     ELSE
         SELECT
